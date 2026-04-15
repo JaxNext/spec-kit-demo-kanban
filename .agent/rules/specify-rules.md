@@ -27,7 +27,7 @@ TypeScript 5+, C# (.NET 8): Follow standard conventions
 ## Recent Changes
 - 001-create-taskify: Added TypeScript, Node.js (LTS), Next.js 16 + Next.js, TailwindCSS, Lucide React, Zod (Validation), Prisma (ORM), pnpm
 - 001-create-taskify: Added TypeScript, Node.js (LTS), Next.js 16 + Next.js, TailwindCSS, Lucide React, Zod (Validation), Prisma (ORM), pnpm
-- 001-create-taskify: Added TypeScript, Node.js (LTS), Next.js (Latest stable) + Next.js, TailwindCSS, Lucide React, Zod (Validation), Prisma (ORM), pnpm
+- 001-create-taskify: Added TypeScript, Node.js (LTS), Next.js 16 + Next.js, TailwindCSS, Lucide React, Zod (Validation), Prisma (ORM), pnpm
 
 
 <!-- MANUAL ADDITIONS START -->

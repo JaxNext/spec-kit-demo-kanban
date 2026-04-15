@@ -21,7 +21,7 @@
 
 - [ ] T001 Initialize Next.js 16 project with TailwindCSS and pnpm
 - [ ] T002 [P] Install core dependencies: `@prisma/client`, `zod`, `lucide-react`, `@dnd-kit/core`, `zustand`, `clsx`, `tailwind-merge`
-- [ ] T003 [P] Configure Prisma with PostgreSQL provider in `prisma/schema.prisma`
+- [ ] T003 [P] Configure Prisma with PostgreSQL provider in taskify-core/prisma/schema.prisma
 
 ---
 
@@ -31,12 +31,12 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T004 Define database schema for `User`, `Project`, `Task`, `Comment`, `Membership` (Many-to-Many) in `prisma/schema.prisma`
-- [ ] T005 Create seed script for 5 predefined users and 3 sample projects in `prisma/seed.ts` (Constitution: Documentation Excellence)
-- [ ] T006 Initialize Prisma Client and shared database utilities in `src/lib/prisma.ts`
-- [ ] T007 Implement shared Zod schemas for User, Task, and Comment validation in `src/schemas/index.ts` (Constitution: Security-First)
-- [ ] T008 Implement simulated auth helper to extract `x-user-id` from request headers in `src/lib/auth-sim.ts`
-- [ ] T009 Create base layout with global navigation skeleton in `src/app/layout.tsx`
+- [ ] T004 Define database schema for `User`, `Project`, `Task`, `Comment`, `Membership` (Many-to-Many) in taskify-core/prisma/schema.prisma
+- [ ] T005 Create seed script for 5 predefined users and 3 sample projects in taskify-core/prisma/seed.ts (Constitution: Documentation Excellence)
+- [ ] T006 Initialize Prisma Client and shared database utilities in taskify-core/src/lib/prisma.ts
+- [ ] T007 Implement shared Zod schemas for User, Task, and Comment validation in taskify-core/src/schemas/index.ts (Constitution: Security-First)
+- [ ] T008 Implement simulated auth helper to extract `x-user-id` from request headers in taskify-core/src/lib/auth-sim.ts
+- [ ] T009 Create base layout with global navigation skeleton in taskify-core/src/app/layout.tsx
 
 **Checkpoint**: Foundation ready - user story implementation can now begin
 
@@ -50,15 +50,15 @@
 
 ### Implementation for User Story 1
 
-- [ ] T010 [US1] Implement User Picker selection screen as root page in `src/app/page.tsx`
-- [ ] T011 [US1] Implement Projects list view with member counts in `src/app/projects/page.tsx`
-- [ ] T012 [P] [US1] Create Project service for fetching projects/members in `src/services/projectService.ts`
-- [ ] T013 [P] [US1] Implement Project list API Route Handler in `src/app/api/projects/route.ts`
-- [ ] T014 [US1] Implement Kanban board layout with To Do, In Progress, In Review, Done columns in `src/app/projects/[slug]/page.tsx`
-- [ ] T015 [US1] Create draggable Task Card component with user highlighting logic in `src/components/kanban/TaskCard.tsx` (Constitution: Documentation Excellence)
-- [ ] T016 [US1] Implement Kanban board drag-and-drop logic using `@dnd-kit/core` in `src/components/kanban/Board.tsx`
-- [ ] T017 [US1] Implement "Logout / Switch User" button in common header in `src/components/layout/Navbar.tsx`
-- [ ] T018 [US1] Implement Task Move API Route Handler with input validation in `src/app/api/tasks/[id]/move/route.ts` (Constitution: Security-First)
+- [ ] T010 [US1] Implement User Picker selection screen as root page in taskify-core/src/app/page.tsx
+- [ ] T011 [US1] Implement Projects list view with member counts in taskify-core/src/app/projects/page.tsx
+- [ ] T012 [P] [US1] Create Project service for fetching projects/members in taskify-core/src/services/projectService.ts
+- [ ] T013 [P] [US1] Implement Project list API Route Handler in taskify-core/src/app/api/projects/route.ts
+- [ ] T014 [US1] Implement Kanban board layout with To Do, In Progress, In Review, Done columns in taskify-core/src/app/projects/[slug]/page.tsx
+- [ ] T015 [US1] Create draggable Task Card component with user highlighting logic in taskify-core/src/components/kanban/TaskCard.tsx (Constitution: Documentation Excellence)
+- [ ] T016 [US1] Implement Kanban board drag-and-drop logic using `@dnd-kit/core` in taskify-core/src/components/kanban/Board.tsx
+- [ ] T017 [US1] Implement "Logout / Switch User" button in common header in taskify-core/src/components/layout/Navbar.tsx
+- [ ] T018 [US1] Implement Task Move API Route Handler with input validation in taskify-core/src/app/api/tasks/[id]/move/route.ts (Constitution: Security-First)
 
 **Checkpoint**: User Story 1 functional - basic Kanban board works with simulated users.
 
@@ -72,13 +72,13 @@
 
 ### Implementation for User Story 2
 
-- [ ] T019 [P] [US2] Create Task Details Modal with activity feed in `src/components/kanban/TaskDetailsModal.tsx`
-- [ ] T020 [P] [US2] Create Task service for CRUD operations and comment management in `src/services/taskService.ts`
-- [ ] T021 [US2] Implement Task Create/Delete API endpoints with strict validation in `src/app/api/tasks/route.ts` (Constitution: Security-First)
-- [ ] T022 [US2] Implement Comment POST/PATCH/DELETE API endpoints in `src/app/api/comments/[id]/route.ts`
+- [ ] T019 [P] [US2] Create Task Details Modal with activity feed in taskify-core/src/components/kanban/TaskDetailsModal.tsx
+- [ ] T020 [P] [US2] Create Task service for CRUD operations and comment management in taskify-core/src/services/taskService.ts
+- [ ] T021 [US2] Implement Task Create/Delete API endpoints with strict validation in taskify-core/src/app/api/tasks/route.ts (Constitution: Security-First)
+- [ ] T022 [US2] Implement Comment POST/PATCH/DELETE API endpoints in taskify-core/src/app/api/comments/[id]/route.ts
 - [ ] T023 [US2] Implement ownership check logic in Comment API handlers to restrict Edit/Delete to the author (Constitution: Security-First)
-- [ ] T024 [US2] Implement Task Assignment dropdown and API in `src/app/api/tasks/[id]/assign/route.ts`
-- [ ] T025 [US2] Integrate Task Modal into the Kanban Board card clicks in `src/components/kanban/Board.tsx`
+- [ ] T024 [US2] Implement Task Assignment dropdown and API in taskify-core/src/app/api/tasks/[id]/assign/route.ts
+- [ ] T025 [US2] Integrate Task Modal into the Kanban Board card clicks in taskify-core/src/components/kanban/Board.tsx
 
 **Checkpoint**: User Story 2 complete - collaboration and permissions enforced.
 
@@ -88,7 +88,7 @@
 
 **Purpose**: Persistence and final refinements
 
-- [ ] T026 [P] Implement localStorage sync to persist the "Simulated Session" user across refreshes in `src/hooks/useUserSession.ts`
+- [ ] T026 [P] Implement localStorage sync to persist the "Simulated Session" user across refreshes in taskify-core/src/hooks/useUserSession.ts
 - [ ] T027 [P] Final documentation pass for all API contracts and logic (Constitution: Documentation Excellence)
 - [ ] T028 Validation of all Measurable Outcomes (SC-001 to SC-003) from Spec
 - [ ] T029 Clean up any temporary "Hello World" or boilerplate files

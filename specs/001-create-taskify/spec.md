@@ -14,6 +14,7 @@
 - Q: Clarify data persistence → A: Persist task changes in browser localStorage.
 - Q: Clarify launch flow and permissions → A: Launch shows user picker (no password). Main view shows project list. Kanban supports drag-and-drop. Logged-in user's tasks are highlighted. Comment editing/deletion restricted to owner.
 - Q: Clarify simulated logout → A: Add a visible "Logout" or "Switch User" button in the navigation.
+- Q: Clarify implementation directory → A: Use subdir taskify-core/ in repo root to contain the implementation code.
 
 ## User Scenarios & Testing *(mandatory)*
 
