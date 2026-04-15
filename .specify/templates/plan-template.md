@@ -31,7 +31,16 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+### I. Security-First
+- [ ] Every input boundary has validation.
+- [ ] No direct injection vulnerabilities.
+
+### II. Microservices Architecture
+- [ ] Feature is decoupled from other services.
+- [ ] API contracts are defined and versioned.
+
+### III. Documentation Excellence
+- [ ] Documentation plan includes all public interfaces.
 
 ## Project Structure
 
@@ -56,39 +65,17 @@ specs/[###-feature]/
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
-
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
+# [REMOVE IF UNUSED] Option 1: Microservice architecture
+[service-name]/
 ├── src/
 │   ├── models/
 │   ├── services/
-│   └── api/
+│   ├── api/
+│   └── lib/
 └── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+    ├── contract/
+    ├── integration/
+    └── unit/
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real
