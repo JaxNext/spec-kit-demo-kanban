@@ -4,7 +4,7 @@
 **Input**: Feature specification from `specs/001-create-taskify/spec.md`
 
 ## Summary
-Implement the core Taskify platform as a Next.js microservice. Features include a user picker for simulated login, a project list, and a drag-and-drop Kanban board with real-time updates and localStorage persistence.
+Implement the core Taskify platform as a Next.js microservice. Features include a user picker for simulated login, a project list, and a drag-and-drop Kanban board with localStorage persistence.
 
 ## Technical Context
 
@@ -62,8 +62,7 @@ taskify-core/
 ## Phase 0: Outline & Research
 
 ### Research Tasks
-1. **DND Implementation**: Identify the best stable DND library for Next.js App Router (e.g., `@dnd-kit/core`).
-2. **Real-time Updates**: Evaluate WebSockets (Socket.io) vs. Supabase Realtime vs. SSE for task board sync.
+2. **State Management**: Identify the best stable DND library for Next.js App Router (e.g., `@dnd-kit/core`).
 3. **Database Schema**: Map the predefined 5 users and 3 projects to a relational schema that supports the localStorage sync requirement.
 
 ## Phase 1: Design & Contracts

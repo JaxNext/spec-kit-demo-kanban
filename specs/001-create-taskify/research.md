@@ -9,20 +9,13 @@
   - `react-beautiful-dnd`: Deprecated, heavy, and has known bugs with React 18+.
   - `pragmatic-drag-and-drop`: High performance but steeper learning curve for a first iteration.
 
-### 2. Real-time Communication
-- **Decision**: Use `Socket.io` with a dedicated adapter or `Pusher` (Serverless).
-- **Rationale**: `Socket.io` provides the most flexibility for a multi-user Kanban board. For this Next.js setup, we will use a custom WebSocket server or an API route integrated with a managed service to handle real-time board updates.
-- **Alternatives considered**:
-  - SSE (Server-Sent Events): Unidirectional; harder to implement bi-directional "is typing" or immediate DND lock indicators.
-  - Periodic Polling: Too slow for a premium "real-time" feel.
-
-### 3. State Management & Persistence
+### 2. State Management & Persistence
 - **Decision**: Zustand + TanStack Query (React Query) + LocalStorage.
 - **Rationale**: Zustand is lightweight for UI state (dragging states), while TanStack Query handles server state and caching. LocalStorage will store the "last known good" state for the no-login session simulation.
 - **Alternatives considered**:
   - Redux Toolkit: Overkill for this project size.
 
-### 4. Database & ORM
+### 3. Database & ORM
 - **Decision**: PostgreSQL + Prisma.
 - **Rationale**: Prisma provides excellent TypeScript safety (Constitution requirement) and handles migrations gracefully. Postgres is the standard for relational task data.
 - **Alternatives considered**:
