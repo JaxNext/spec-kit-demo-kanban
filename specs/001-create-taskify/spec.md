@@ -5,6 +5,14 @@
 **Status**: Draft  
 **Input**: User description: "Develop Taskify, a team productivity platform. It should allow users to create projects, add team members, assign tasks, comment and move tasks between boards in Kanban style. In this initial phase for this feature, let's call it 'Create Taskify,' let's have multiple users but the users will be declared ahead of time, predefined. I want five users in two different categories, one product manager and four engineers. Let's create three different sample projects. Let's have the standard Kanban columns for the status of each task, such as 'To Do,' 'In Progress,' 'In Review,' and 'Done.' There will be no login for this application as this is just the very first testing thing to ensure that our basic features are set up."
 
+## Clarifications
+
+### Session 2026-04-15
+- Q: Clarify task card details (status, comments, assignments) → A: Users can change task status between columns from the card, leave unlimited comments per card, and assign valid users from the card UI.
+- Q: Clarify task creation/deletion → A: Users can both create new tasks and delete existing ones.
+- Q: Clarify project/user dynamism → A: Projects and users are predefined and fixed; UI only manages tasks within them.
+- Q: Clarify data persistence → A: Persist task changes in browser localStorage.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Kanban Task Management (Priority: P1)
@@ -22,17 +30,19 @@ Users can see the Kanban board for a selected project and move tasks between the
 
 ---
 
-### User Story 2 - Task Collaboration (Priority: P2)
+### User Story 2 - Task Collaboration & Assignment (Priority: P2)
 
-Users can view task details, see comments, and add new comments to tasks.
+Users can view task details, add an unlimited number of comments, and assign tasks to any of the predefined team members directly from the task card.
 
-**Why this priority**: Essential for team productivity and communication.
+**Why this priority**: Essential for team productivity and accountability.
 
-**Independent Test**: Can be tested by opening a task and posting a comment.
+**Independent Test**: Can be tested by opening a task, assigning it to "Bob", and posting multiple comments.
 
 **Acceptance Scenarios**:
 
-1. **Given** a selected task, **When** a user adds a comment, **Then** the comment is saved and displayed in the task's activity feed with the user's name.
+1. **Given** a selected task, **When** a user adds a comment, **Then** the comment is saved and displayed in the task's activity feed.
+2. **Given** a task card, **When** a user selects a different team member from the assignment dropdown, **Then** the task's assignee is updated immediately.
+3. **Given** a task card, **When** a user selects a new status from the card's status selector, **Then** the task moves to the corresponding board column.
 
 ---
 
@@ -60,13 +70,16 @@ Users can switch between the three predefined sample projects to view different 
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide three predefined projects: Project Alpha, Project Beta, and Project Gamma.
-- **FR-002**: System MUST support five predefined users: 1 Product Manager (Alice), 4 Engineers (Bob, Charlie, Dave, Eve).
+- **FR-001**: System MUST provide three FIXED predefined projects: Project Alpha, Project Beta, and Project Gamma.
+- **FR-002**: System MUST support five FIXED predefined users: 1 Product Manager (Alice), 4 Engineers (Bob, Charlie, Dave, Eve).
 - **FR-003**: System MUST implement a Kanban board with four columns: To Do, In Progress, In Review, Done.
 - **FR-004**: Users MUST be able to move tasks between columns.
 - **FR-005**: System MUST validate all user inputs (task titles, comments) to prevent injection and data corruption.
 - **FR-006**: All public interfaces and non-trivial logic MUST be fully documented (Constitution: Documentation Excellence).
-- **FR-007**: Users MUST be able to add comments to tasks.
+- **FR-007**: Users MUST be able to add an unlimited number of comments to tasks.
+- **FR-008**: Users MUST be able to change task status and assignee directly from the task card UI.
+- **FR-009**: Users MUST be able to create new tasks within a selected project.
+- **FR-010**: Users MUST be able to delete existing tasks.
 
 ### Key Entities
 
@@ -87,5 +100,6 @@ Users can switch between the three predefined sample projects to view different 
 
 - No authentication/login is required for this phase.
 - All users have full permission to all projects (unrestricted access).
-- Data persistence is limited to the current session (In-memory).
+- Data persistence is handled via browser localStorage to maintain state across page refreshes.
 - Target platform is a modern web browser.
+- Projects and team memberships are static and cannot be created or modified in the UI.
