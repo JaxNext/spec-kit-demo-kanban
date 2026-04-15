@@ -18,6 +18,9 @@
 - Q: Clarify logout state persistence → A: Preserved. Switching users simply changes the "active actor" view; localStorage state remains shared.
 - Q: Clarify visual highlighting for self-tasks → A: 2px indigo border with a vertical side-accent bar on the left.
 - Q: Clarify state reconciliation → A: Server wins; PostgreSQL data overwrites localStorage on each refresh to ensure consistency.
+- Q: Clarify notification triggers → A: Notify on Task Move, Task Assignment, and New Comment using visual toast messages.
+- Q: Clarify task deletion conflict → A: Force Close & Toast. Automatically close modal and show error toast: "Task was deleted by another user."
+- Q: Clarify storage namespace → A: Use `taskify_v1_store` for localStorage to prevent origin collisions.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -76,6 +79,8 @@ Users can view task details, assign team members, and manage their own comments.
 - **FR-009**: All public interfaces and non-trivial logic MUST be fully documented (Constitution: Documentation Excellence).
 - **FR-010**: Users MUST be able to create and delete tasks.
 - **FR-011**: System MUST provide a "Logout" or "Switch User" button to return to the simulation's user picker, preserving current localStorage state for shared team simulation.
+- **FR-012**: System MUST notify users of status changes, assignments, and new comments via visual toast messages.
+- **FR-013**: System MUST automatically close the Task Modal and notify the user if the underlying task is deleted by another persona (Simulated Conflict).
 
 ### Key Entities
 
@@ -91,6 +96,7 @@ Users can view task details, assign team members, and manage their own comments.
 - **SC-001**: 100% of predefined users and projects are loaded and accessible upon application launch.
 - **SC-002**: Project switching completes in under 500ms.
 - **SC-003**: 100% of task status moves are persisted during the session.
+- **SC-004**: System MUST achieve 99.9% state recovery from `localStorage` across page refreshes after initial seed.
 
 ## Assumptions
 
