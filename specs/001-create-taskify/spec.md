@@ -12,51 +12,42 @@
 - Q: Clarify task creation/deletion → A: Users can both create new tasks and delete existing ones.
 - Q: Clarify project/user dynamism → A: Projects and users are predefined and fixed; UI only manages tasks within them.
 - Q: Clarify data persistence → A: Persist task changes in browser localStorage.
+- Q: Clarify launch flow and permissions → A: Launch shows user picker (no password). Main view shows project list. Kanban supports drag-and-drop. Logged-in user's tasks are highlighted. Comment editing/deletion restricted to owner.
+- Q: Clarify simulated logout → A: Add a visible "Logout" or "Switch User" button in the navigation.
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - Kanban Task Management (Priority: P1)
+### User Story 1 - Project Navigation & Kanban Management (Priority: P1)
 
-Users can see the Kanban board for a selected project and move tasks between the status columns: To Do, In Progress, In Review, and Done.
+Users start at a user picker screen, log in as one of the 5 predefined users, and then browse a list of projects. Within a project, they manage tasks using a drag-and-drop Kanban board.
 
-**Why this priority**: Core value of the platform. Without board management, it's not a Kanban tool.
+**Why this priority**: Core navigation and task management flow.
 
-**Independent Test**: Can be tested by selecting a project and moving a task from "To Do" to "In Progress".
+**Independent Test**: Can be tested by picking a user, selecting a project, and dragging a task from "To Do" to "In Progress".
 
 **Acceptance Scenarios**:
 
-1. **Given** a selected project with tasks in "To Do", **When** a user moves a task to "In Progress", **Then** the task's status is updated and it appears in the new column.
-2. **Given** the "Done" column, **When** a task is moved there, **Then** it is marked as completed.
+1. **Given** the application is launched, **When** a user is selected from the picker, **Then** the project list view is displayed.
+2. **Given** the project list, **When** a project is clicked, **Then** the corresponding Kanban board is displayed.
+3. **Given** a Kanban board, **When** a task card is dragged to a new column, **Then** the task's status is updated instantly.
+4. **Given** the Kanban board, **When** a task assigned to the current user is displayed, **Then** it is visually highlighted (different color).
 
 ---
 
-### User Story 2 - Task Collaboration & Assignment (Priority: P2)
+### User Story 2 - Collaboration & Permissions (Priority: P2)
 
-Users can view task details, add an unlimited number of comments, and assign tasks to any of the predefined team members directly from the task card.
+Users can view task details, assign team members, and manage their own comments.
 
-**Why this priority**: Essential for team productivity and accountability.
-
-**Independent Test**: Can be tested by opening a task, assigning it to "Bob", and posting multiple comments.
+**Why this priority**: Ensures accountability and secure collaboration.
 
 **Acceptance Scenarios**:
 
-1. **Given** a selected task, **When** a user adds a comment, **Then** the comment is saved and displayed in the task's activity feed.
-2. **Given** a task card, **When** a user selects a different team member from the assignment dropdown, **Then** the task's assignee is updated immediately.
-3. **Given** a task card, **When** a user selects a new status from the card's status selector, **Then** the task moves to the corresponding board column.
+1. **Given** a selected task, **When** a user adds a comment, **Then** they see options to Edit and Delete that comment.
+2. **Given** a task with comments from multiple users, **When** the current user views the task, **Then** They cannot see Edit/Delete options for others' comments.
 
 ---
 
-### User Story 3 - Project Navigation (Priority: P3)
-
-Users can switch between the three predefined sample projects to view different team workloads.
-
-**Why this priority**: Supports multi-team/multi-project context.
-
-**Independent Test**: Can be tested by clicking a project in the navigation sidebar.
-
-**Acceptance Scenarios**:
-
-1. **Given** the application is open, **When** a user selects "Project Alpha", **Then** only tasks and team members for Project Alpha are displayed.
+- **Project Switching**: (Merged into User Story 1).
 
 ---
 
@@ -73,13 +64,14 @@ Users can switch between the three predefined sample projects to view different 
 - **FR-001**: System MUST provide three FIXED predefined projects: Project Alpha, Project Beta, and Project Gamma.
 - **FR-002**: System MUST support five FIXED predefined users: 1 Product Manager (Alice), 4 Engineers (Bob, Charlie, Dave, Eve).
 - **FR-003**: System MUST implement a Kanban board with four columns: To Do, In Progress, In Review, Done.
-- **FR-004**: Users MUST be able to move tasks between columns.
-- **FR-005**: System MUST validate all user inputs (task titles, comments) to prevent injection and data corruption.
-- **FR-006**: All public interfaces and non-trivial logic MUST be fully documented (Constitution: Documentation Excellence).
-- **FR-007**: Users MUST be able to add an unlimited number of comments to tasks.
-- **FR-008**: Users MUST be able to change task status and assignee directly from the task card UI.
-- **FR-009**: Users MUST be able to create new tasks within a selected project.
-- **FR-010**: Users MUST be able to delete existing tasks.
+- **FR-004**: Users MUST be able to move tasks between columns via drag-and-drop.
+- **FR-005**: System MUST provide a user picker at launch to simulate "login" without a password.
+- **FR-006**: System MUST highlight tasks assigned to the current user with a distinct visual style.
+- **FR-007**: System MUST allow users to edit and delete their own comments only.
+- **FR-008**: System MUST validate all user inputs (task titles, comments) to prevent injection and data corruption (Constitution: Security-First).
+- **FR-009**: All public interfaces and non-trivial logic MUST be fully documented (Constitution: Documentation Excellence).
+- **FR-010**: Users MUST be able to create and delete tasks.
+- **FR-011**: System MUST provide a "Logout" or "Switch User" button to return to the simulation's user picker.
 
 ### Key Entities
 
