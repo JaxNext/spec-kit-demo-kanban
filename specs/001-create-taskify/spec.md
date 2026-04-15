@@ -15,6 +15,9 @@
 - Q: Clarify launch flow and permissions → A: Launch shows user picker (no password). Main view shows project list. Kanban supports drag-and-drop. Logged-in user's tasks are highlighted. Comment editing/deletion restricted to owner.
 - Q: Clarify simulated logout → A: Add a visible "Logout" or "Switch User" button in the navigation.
 - Q: Clarify implementation directory → A: Use subdir taskify-core/ in repo root to contain the implementation code.
+- Q: Clarify logout state persistence → A: Preserved. Switching users simply changes the "active actor" view; localStorage state remains shared.
+- Q: Clarify visual highlighting for self-tasks → A: 2px indigo border with a vertical side-accent bar on the left.
+- Q: Clarify state reconciliation → A: Server wins; PostgreSQL data overwrites localStorage on each refresh to ensure consistency.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -67,12 +70,12 @@ Users can view task details, assign team members, and manage their own comments.
 - **FR-003**: System MUST implement a Kanban board with four columns: To Do, In Progress, In Review, Done.
 - **FR-004**: Users MUST be able to move tasks between columns via drag-and-drop.
 - **FR-005**: System MUST provide a user picker at launch to simulate "login" without a password.
-- **FR-006**: System MUST highlight tasks assigned to the current user with a distinct visual style.
+- **FR-006**: System MUST highlight tasks assigned to the current user with a 2px indigo border and a vertical side-accent bar on the left.
 - **FR-007**: System MUST allow users to edit and delete their own comments only.
 - **FR-008**: System MUST validate all user inputs (task titles, comments) to prevent injection and data corruption (Constitution: Security-First).
 - **FR-009**: All public interfaces and non-trivial logic MUST be fully documented (Constitution: Documentation Excellence).
 - **FR-010**: Users MUST be able to create and delete tasks.
-- **FR-011**: System MUST provide a "Logout" or "Switch User" button to return to the simulation's user picker.
+- **FR-011**: System MUST provide a "Logout" or "Switch User" button to return to the simulation's user picker, preserving current localStorage state for shared team simulation.
 
 ### Key Entities
 
